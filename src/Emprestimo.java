@@ -4,18 +4,16 @@ public class Emprestimo {
     private Livro livro;
     private Usuario usuario;
 
-    public Emprestimo(Livro livro, Usuario usuario) {
+    // Construtor que inicializa todos os atributos
+    public Emprestimo(String dataEmprest, String horaEmprest, Livro livro, Usuario usuario) {
+        this.dataEmprest = dataEmprest;
+        this.horaEmprest = horaEmprest;
+        this.livro = livro;
+        this.usuario = usuario;
     }
 
     public String getDataEmprest() {
         return dataEmprest;
-    }
-
-    public Emprestimo(String dataEmprest, String horaEmprest, Livro livro, Usuario usuarios) {
-        this.dataEmprest = dataEmprest;
-        this.horaEmprest = horaEmprest;
-        this.livro = livro;
-        this.usuario = usuarios;
     }
 
     public void setDataEmprest(String dataEmprest) {
@@ -46,8 +44,10 @@ public class Emprestimo {
         this.usuario = usuario;
     }
 
-    public void devolverLivro(){
-        System.out.println("Livro devolvido");
-        livro.setEmprestimo(false);
+    // Representação textual do objeto Emprestimo
+    @Override
+    public String toString() {
+        return "Empréstimo [Data: " + dataEmprest + ", Hora: " + horaEmprest +
+                ", Livro: " + livro + ", Usuário: " + usuario + "]";
     }
 }
