@@ -1,7 +1,9 @@
-public class Livro extends Obra{
+public class Livro extends Obra {
     private String titulo, autor, area, editora, edicao;
     private int ano, numeroFolhas;
-    private boolean emprestimo;
+    private boolean emprestimo; // Indica se o livro está emprestado ou não
+
+    // Construtor completo
     public Livro(String titulo, String autor, String area, String editora, String edicao, int ano, int numeroFolhas) {
         this.titulo = titulo;
         this.autor = autor;
@@ -10,12 +12,14 @@ public class Livro extends Obra{
         this.edicao = edicao;
         this.ano = ano;
         this.numeroFolhas = numeroFolhas;
-        this.emprestimo = emprestimo;
+        this.emprestimo = false; // Inicialmente, o livro não está emprestado
     }
 
-    public Livro(String titulo, String autor, int ano, String editora, String edicao, String area, int numeroFolhas){
-        emprestimo = true;
+    @Override
+    public String toString() {
+        return titulo + " (" + ano + ")";
     }
+
     public String getTitulo() {
         return titulo;
     }
@@ -73,18 +77,18 @@ public class Livro extends Obra{
     }
 
     public boolean isEmprestimo() {
-        return emprestimo = false;
+        return emprestimo;
     }
 
     public void setEmprestimo(boolean emprestimo) {
-        this.emprestimo = false;
+        this.emprestimo = emprestimo;
     }
-    public void abrirLivro(){
+
+    public void abrirLivro() {
         System.out.println("Livro aberto");
     }
-    public void fecharLivro(){
+
+    public void fecharLivro() {
         System.out.println("Livro fechado");
     }
-
-
 }
