@@ -1,6 +1,9 @@
 public class Usuario {
     private  String nome, sexo, telefone;
     private int idade;
+    public Usuario() {
+
+    }
 
     public Usuario(String nome, String sexo, String telefone, int idade) {
         this.nome = nome;
@@ -8,11 +11,10 @@ public class Usuario {
         this.telefone = telefone;
         this.idade = idade;
     }
-
-    public Usuario() {
-
+    @Override
+    public String toString() {
+        return nome + " (" + idade + " anos)";
     }
-
     public String getNome() {
         return nome;
     }
