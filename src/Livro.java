@@ -1,10 +1,13 @@
-public class Livro extends Obra {
+import java.io.*;
+import java.util.*;
+
+public class Livro implements DAO {
     private String titulo, autor, area, editora, edicao;
     private int ano, numeroFolhas;
-    private boolean emprestimo; // Indica se o livro está emprestado ou não
+    private String statusMensagem;
 
-    // Construtor completo
-    public Livro(String titulo, String autor, String area, String editora, String edicao, int ano, int numeroFolhas) {
+    // Construtor
+    public Livro(String titulo, String autor, int ano, String editora, String edicao, String area, int numeroFolhas) {
         this.titulo = titulo;
         this.autor = autor;
         this.area = area;
@@ -12,12 +15,99 @@ public class Livro extends Obra {
         this.edicao = edicao;
         this.ano = ano;
         this.numeroFolhas = numeroFolhas;
-        this.emprestimo = false; // Inicialmente, o livro não está emprestado
+        criarDiretorio(); // Garante que o diretório existe
+    }
+
+    private void criarDiretorio() {
+        File dir = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros");
+        if (!dir.exists()) {
+            if (dir.mkdirs()) {
+                System.out.println("Diretório 'livros' criado com sucesso.");
+            } else {
+                System.err.println("Falha ao criar o diretório 'livros'.");
+            }
+        }
+    }
+
+    public static Livro dados() {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Título: ");
+        String titulo = sc.nextLine();
+
+        System.out.print("Autor: ");
+        String autor = sc.nextLine();
+
+        System.out.print("Ano: ");
+        int ano = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Editora: ");
+        String editora = sc.nextLine();
+
+        System.out.print("Edição: ");
+        String edicao = sc.nextLine();
+
+        System.out.print("Área: ");
+        String area = sc.nextLine();
+
+        System.out.print("Número de Folhas: ");
+        int numeroFolhas = sc.nextInt();
+        sc.nextLine();
+
+        return new Livro(titulo, autor, ano, editora, edicao, area, numeroFolhas);
     }
 
     @Override
-    public String toString() {
-        return titulo + " (" + ano + ")";
+    public void gravar() {
+        String filename = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/" + titulo + ".txt";
+        try (PrintWriter pw = new PrintWriter(new FileWriter(filename))) {
+            pw.println("Título: " + titulo);
+            pw.println("Autor: " + autor);
+            pw.println("Ano: " + ano);
+            pw.println("Editora: " + editora);
+            pw.println("Edição: " + edicao);
+            pw.println("Área: " + area);
+            pw.println("Número de Folhas: " + numeroFolhas);
+            System.out.println("Livro cadastrado com sucesso.");
+        } catch (IOException e) {
+            System.err.println("Erro ao cadastrar o livro.");
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void excluir() {
+        String filename = "livros/" + titulo + ".txt";
+        File file = new File(filename);
+        if (file.delete()) {
+            statusMensagem = "Livro excluído com sucesso.";
+            System.out.println(statusMensagem);
+        } else {
+            statusMensagem = "Não foi possível excluir o livro.";
+            System.out.println(statusMensagem);
+        }
+    }
+
+    @Override
+    public void ler() {
+        String filename = "livros/" + titulo + ".txt";
+        File file = new File(filename);
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+            String linha;
+            while ((linha = br.readLine()) != null) {
+                System.out.println(linha);
+            }
+        } catch (IOException e) {
+            System.err.println("Erro ao ler o livro.");
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void atualizar() {
+        excluir();
+        gravar();
     }
 
     public String getTitulo() {
@@ -76,19 +166,8 @@ public class Livro extends Obra {
         this.numeroFolhas = numeroFolhas;
     }
 
-    public boolean isEmprestimo() {
-        return emprestimo;
-    }
-
-    public void setEmprestimo(boolean emprestimo) {
-        this.emprestimo = emprestimo;
-    }
-
-    public void abrirLivro() {
-        System.out.println("Livro aberto");
-    }
-
-    public void fecharLivro() {
-        System.out.println("Livro fechado");
+    @Override
+    public String toString() {
+        return titulo + " (" + ano + ")";
     }
 }
