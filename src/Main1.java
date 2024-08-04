@@ -1,15 +1,13 @@
-import java.util.ArrayList;
+import java.io.*;
 import java.util.Scanner;
 
 public class Main1 {
-    static ArrayList<Livro> livros = new ArrayList<>();
-    static ArrayList<Usuario> usuarios = new ArrayList<>();
-    static ArrayList<String> emprestimos = new ArrayList<String>();
 
+    private static final Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
         while (true) {
-            Scanner sc = new Scanner(System.in);
             System.out.println("Menu:");
             System.out.println("1. Cadastrar livro");
             System.out.println("2. Cadastrar usuário");
@@ -20,16 +18,21 @@ public class Main1 {
             System.out.print("Escolha uma opção: ");
             int opcao = sc.nextInt();
             sc.nextLine();
-
             switch (opcao) {
                 case 1:
-                    cadastrarLivro();
+                    Livro livro = Livro.dados();
+                    livro.gravar();
                     break;
                 case 2:
-                    cadastrarUsuario();
+
+                    Usuario usuario = Usuario.dados();
+                    usuario.gravar();
+
                     break;
                 case 3:
-                    realizarEmprestimo();
+                    //fazer nos outros igual esse
+                    Emprestimo emprestimo = new Emprestimo();
+                    emprestimo.gravar();
                     break;
                 case 4:
                     realizarDevolucao();
@@ -39,102 +42,46 @@ public class Main1 {
                     break;
                 case 6:
                     System.out.println("Saindo...");
+                    sc.close();
                     return;
                 default:
                     System.out.println("Opção inválida!");
             }
         }
     }
-    static void cadastrarLivro() {
-        Scanner sc = new Scanner(System.in);
-        System.out.println("Digite o título do Livro: ");
-        String titulo = sc.nextLine();
-        System.out.println("Digite o Nome do Autor: ");
-        String autor = sc.nextLine();
-        System.out.println("Digite o Ano do Livro: ");
-        int ano = sc.nextInt();
-        sc.nextLine();
-        System.out.println("Digite a Editora do Livro: ");
-        String editora = sc.nextLine();
-        System.out.println("Digite a Edição: ");
-        String edicao = sc.nextLine();
-        System.out.println("Digite a Área: ");
-        String area = sc.nextLine();
-        System.out.println("Digite o Número de Folhas: ");
-        int numeroFolhas = sc.nextInt();
-        sc.nextLine();
 
-        livros.add(new Livro(titulo, autor, ano, editora, edicao, area, numeroFolhas));
-        System.out.println("Livro cadastrado com sucesso!");
-    }
-
-    static void cadastrarUsuario() {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Nome do usuário: ");
-        String nome = sc.nextLine();
-        System.out.print("Sexo do usuário: ");
-        String sexo = sc.nextLine();
-        System.out.print("Telefone do usuário: ");
-        String telefone = sc.nextLine();
-        System.out.print("Idade do usuário: ");
-        int idade = sc.nextInt();
-        sc.nextLine();
-
-        usuarios.add(new Usuario(nome, sexo, telefone, idade));
-        System.out.println("Usuário cadastrado com sucesso!");
-    }
-
-    static void realizarEmprestimo() {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Título do livro para empréstimo: ");
+    private static void realizarDevolucao() {
+        System.out.print("Título do livro para devolução: ");
         String titulo = sc.nextLine();
         System.out.print("Nome do usuário: ");
         String nomeUsuario = sc.nextLine();
 
-        boolean usuarioCadastrado = false;
-        for (Usuario usuario : usuarios) {
-            if (usuario.getNome().equals(nomeUsuario)) {
-                usuarioCadastrado = true;
-                break;
-            }
-        }
+        // Define o caminho do arquivo de empréstimo
+        String dirtEmprestimos = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos";
+        String arqEmprestimo = dirtEmprestimos + "\\" + nomeUsuario + "_" + titulo + ".txt";
+        File arq = new File(arqEmprestimo);
 
-        if (usuarioCadastrado) {
-            String registro = "Livro: " + titulo + ", Usuário: " + nomeUsuario;
-            emprestimos.add(registro);
-            System.out.println("Empréstimo registrado: " + registro);
+        if (arq.exists()) {
+            if (arq.delete()) {
+                System.out.println("Devolução registrada: Livro - " + titulo + ", Usuário - " + nomeUsuario);
+            } else {
+                System.out.println("Nao foi possivel deletar o arquivo de devolução.");
+            }
         } else {
-            System.out.println("Usuário não cadastrado. Empréstimo não realizado.");
+            System.out.println("Empréstimo não encontrado para o livro - " + titulo + " e usuário - " + nomeUsuario);
         }
     }
 
+    private static void listarEmprestimos() {
+        String caminhoArquivo = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos\\";
 
-    static void realizarDevolucao() {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Título do livro para devolução: ");
-        String titulo = sc.nextLine();
-        boolean encontrado = false;
-        for (String emprestimo : emprestimos) {
-            if (emprestimo.contains("Livro: " + titulo)) {
-                emprestimos.remove(emprestimo);
-                System.out.println("Devolução registrada: " + titulo);
-                encontrado = true;
-                break;
+        try (BufferedReader ler = new BufferedReader(new FileReader(caminhoArquivo))) {
+            String linha;
+            while ((linha = ler.readLine()) != null) {
+                System.out.println(linha);
             }
-        }
-        if (!encontrado) {
-            System.out.println("Empréstimo não encontrado para o título: " + titulo);
-        }
-    }
-
-    static void listarEmprestimos() {
-        if (emprestimos.isEmpty()) {
-            System.out.println("Nenhum empréstimo registrado.");
-        } else {
-            System.out.println("Lista de empréstimos:");
-            for (String emprestimo : emprestimos) {
-                System.out.println(emprestimo);
-            }
+        } catch (IOException e) {
+            System.err.println("Erro ao ler o arquivo de empréstimos: " + e.getMessage());
         }
     }
 }
