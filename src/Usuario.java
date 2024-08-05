@@ -5,10 +5,13 @@ import java.nio.file.Paths;
 import java.util.Scanner;
 
 public class Usuario implements DAO {
+    Scanner sc = new Scanner(System.in);
     private String nome, sexo, telefone;
     private int idade;
+    private int id;
 
     public Usuario() {
+        criarDiretorio();
     }
 
     public Usuario(String nome, String sexo, String telefone, int idade) {
@@ -18,47 +21,53 @@ public class Usuario implements DAO {
         this.idade = idade;
     }
 
-    public static Usuario dados() {
-        Scanner scanner = new Scanner(System.in);
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void dados() {
+
 
         System.out.print("Digite o nome: ");
-        String nome = scanner.nextLine();
+        this.nome = sc.nextLine();
 
         System.out.print("Digite o sexo: ");
-        String sexo = scanner.nextLine();
+        this.sexo = sc.nextLine();
 
         System.out.print("Digite o telefone: ");
-        String telefone = scanner.nextLine();
+        this.telefone = sc.nextLine();
 
         System.out.print("Digite a idade: ");
-        int idade = Integer.parseInt(scanner.nextLine());
-
-        return new Usuario(nome, sexo, telefone, idade);
+        this.idade = Integer.parseInt(sc.nextLine());
     }
-    private void garantirDiretorio() {
-        Path diretorio = Paths.get("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios");
-        if (Files.notExists(diretorio)) {
-            try {
-                Files.createDirectories(diretorio);
-            } catch (IOException e) {
-                System.err.println("Erro ao criar o diretório: " + e.getMessage());
+    private void criarDiretorio() {
+        File dir = new File("C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/");
+        if (!dir.exists()) {
+            if (dir.mkdirs()) {
+                System.out.println("Diretório 'usuarios' criado com sucesso.");
+            } else {
+                System.err.println("Falha ao criar o diretório 'usuarios'.");
             }
         }
     }
 
     @Override
     public void gravar() {
-        garantirDiretorio();
-        Path caminhoArquivo = Paths.get("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios", "usuario.txt");
-        try (PrintWriter pw = new PrintWriter(Files.newBufferedWriter(caminhoArquivo))) {
-            pw.println("Nome: " + nome);
-            pw.println("Sexo: " + sexo);
+        String filename = "C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/" + id+ ".txt";
+        try (PrintWriter pw = new PrintWriter(new FileWriter(filename))) {
+            this.id++;
+            pw.println("Nome: " +nome);
+            pw.println("Sexo: " +sexo);
             pw.println("Telefone: " + telefone);
             pw.println("Idade: " + idade);
-            pw.flush();
-            System.out.println("Usuário gravado com sucesso!");
+            System.out.println("'Usuario' cadastrado com sucesso.");
         } catch (IOException e) {
-            System.err.println("Erro ao gravar o arquivo: " + e.getMessage());
+            System.err.println("Erro ao cadastrar o Usuario.");
+            e.printStackTrace();
         }
     }
 
