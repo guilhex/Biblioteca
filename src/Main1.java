@@ -7,6 +7,7 @@ public class Main1 {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+
         while (true) {
             System.out.println("Menu:");
             System.out.println("1. Cadastrar livro");
@@ -20,17 +21,18 @@ public class Main1 {
             sc.nextLine();
             switch (opcao) {
                 case 1:
-                    Livro livro = Livro.dados();
+                    Livro livro = new Livro();
+                    livro.dados();
                     livro.gravar();
                     break;
                 case 2:
 
-                    Usuario usuario = Usuario.dados();
+                    Usuario usuario = new Usuario();
+                    usuario.dados();
                     usuario.gravar();
 
                     break;
                 case 3:
-                    //fazer nos outros igual esse
                     Emprestimo emprestimo = new Emprestimo();
                     emprestimo.gravar();
                     break;
@@ -73,7 +75,7 @@ public class Main1 {
     }
 
     private static void listarEmprestimos() {
-        String caminhoArquivo = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos\\";
+        String caminhoArquivo = "C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2";
 
         try (BufferedReader ler = new BufferedReader(new FileReader(caminhoArquivo))) {
             String linha;
