@@ -8,6 +8,7 @@ public class Emprestimo implements DAO {
     private String tituloLivro;
 
     public Emprestimo() {
+        criarDiretorio();
     }
 
     public Emprestimo(String nomeUsuario, String tituloLivro) {
@@ -26,19 +27,19 @@ public class Emprestimo implements DAO {
         return new Emprestimo(nomeUsuario, tituloLivro);
     }
 
-    private void garantirDiretorio() {
-        Path diretorio = Paths.get("src/emprestimos");
-        if (Files.notExists(diretorio)) {
-            try {
-                Files.createDirectories(diretorio);
-            } catch (IOException e) {
-                System.err.println("Erro ao criar o diretório: " + e.getMessage());
+    private void criarDiretorio() {
+        File dir = new File("C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimo/");
+        if (!dir.exists()) {
+            if (dir.mkdirs()) {
+                System.out.println("Diretório 'emprestimos' criado com sucesso.");
+            } else {
+                System.err.println("Falha ao criar o diretório 'emprestimo'.");
             }
         }
     }
 
     private boolean usuarioCadastrado() {
-        Path caminhoArquivo = Paths.get("src/usuarios", "usuario.txt");
+        Path caminhoArquivo = Paths.get("C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios",++".txt");
         if (!Files.exists(caminhoArquivo)) {
             System.err.println("Arquivo de usuários não encontrado: " + caminhoArquivo);
             return false;
@@ -63,6 +64,7 @@ public class Emprestimo implements DAO {
 
     @Override
     public void gravar() {
+
         if (!usuarioCadastrado()) {
             System.out.println("Usuário não cadastrado. Não é possível realizar o empréstimo.");
             return;
@@ -73,21 +75,20 @@ public class Emprestimo implements DAO {
             return;
         }
 
-        garantirDiretorio();
-        Path caminhoArquivo = Paths.get("src/emprestimos", nomeUsuario + "_" + tituloLivro + ".txt");
-        try (PrintWriter pw = new PrintWriter(Files.newBufferedWriter(caminhoArquivo, StandardOpenOption.CREATE, StandardOpenOption.APPEND))) {
-            pw.println("Nome do Usuário: " + nomeUsuario);
-            pw.println("Título do Livro: " + tituloLivro);
-            pw.println("----------");
-            System.out.println("Empréstimo gravado com sucesso!");
+        String filename = "C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimo/" + nomeUsuario +"_"+ tituloLivro + ".txt";
+        try (PrintWriter pw = new PrintWriter(new FileWriter(filename))) {
+            pw.println("Nome dp Usuário: " + nomeUsuario);
+            pw.println("Titulo do Livro: " + tituloLivro);
+            System.out.println("Empreste gravado com sucesso!.");
         } catch (IOException e) {
-            System.err.println("Erro ao gravar o arquivo: " + e.getMessage());
+            System.err.println("Erro ao gravar emprestimo.");
+            e.printStackTrace();
         }
     }
 
     @Override
     public void excluir() {
-        Path caminhoArquivo = Paths.get("C:src/emprestimos", nomeUsuario + "_" + tituloLivro + ".txt");
+        Path caminhoArquivo = Paths.get("C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2", nomeUsuario + "_" + tituloLivro + ".txt");
         try {
             if (Files.deleteIfExists(caminhoArquivo)) {
                 System.out.println("Empréstimo excluído com sucesso!");
