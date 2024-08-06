@@ -38,10 +38,13 @@ public class Main1 {
                     emprestimo.gravar();
                     break;
                 case 4:
-                    realizarDevolucao();
+                    Emprestimo emprestimoDevolucao = new Emprestimo();
+                   emprestimoDevolucao.realizarDevolucao();
                     break;
                 case 5:
-                    listarEmprestimos();
+                    Emprestimo emprestimoListar = new Emprestimo();
+                    emprestimoListar.listarEmprestimos();
+
                     break;
                 case 6:
                     System.out.println("Saindo...");
@@ -50,41 +53,6 @@ public class Main1 {
                 default:
                     System.out.println("Opção inválida!");
             }
-        }
-    }
-
-    private static void realizarDevolucao() {
-        System.out.print("Título do livro para devolução: ");
-        String titulo = sc.nextLine();
-        System.out.print("Nome do usuário: ");
-        String nomeUsuario = sc.nextLine();
-
-        // Define o caminho do arquivo de empréstimo
-        String dirtEmprestimos = "Biblioteca_Parte2\\src\\emprestimos";
-        String arqEmprestimo = dirtEmprestimos + "\\" + nomeUsuario + "_" + titulo + ".txt";
-        File arq = new File(arqEmprestimo);
-
-        if (arq.exists()) {
-            if (arq.delete()) {
-                System.out.println("Devolução registrada: Livro - " + titulo + ", Usuário - " + nomeUsuario);
-            } else {
-                System.out.println("Nao foi possivel deletar o arquivo de devolução.");
-            }
-        } else {
-            System.out.println("Empréstimo não encontrado para o livro - " + titulo + " e usuário - " + nomeUsuario);
-        }
-    }
-
-    private static void listarEmprestimos() {
-        String caminhoArquivo = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/";
-
-        try (BufferedReader ler = new BufferedReader(new FileReader(caminhoArquivo))) {
-            String linha;
-            while ((linha = ler.readLine()) != null) {
-                System.out.println(linha);
-            }
-        } catch (IOException e) {
-            System.err.println("Erro ao ler o arquivo de empréstimos: " + e.getMessage());
         }
     }
 }
