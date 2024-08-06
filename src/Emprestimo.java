@@ -29,7 +29,7 @@ public class Emprestimo implements DAO {
     }
 
     private void criarDiretorio() {
-        File dir = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/");
+        File dir = new File("C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/");
         if (!dir.exists()) {
             if (dir.mkdirs()) {
                 System.out.println("Diretório 'emprestimos' criado com sucesso.");
@@ -39,27 +39,8 @@ public class Emprestimo implements DAO {
         }
     }
 
-    private boolean usuarioCadastrado() {
-        Path caminhoArquivo = Paths.get("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/", idUsuario + ".txt");
-        if (!Files.exists(caminhoArquivo)) {
-            System.err.println("Arquivo de usuários não encontrado: " + caminhoArquivo);
-            return false;
-        }
-        try (BufferedReader br = new BufferedReader(Files.newBufferedReader(caminhoArquivo))) {
-            String linha;
-            while ((linha = br.readLine()) != null) {
-                if (linha.contains("Nome: " + idUsuario)) {
-                    return true;
-                }
-            }
-        } catch (IOException e) {
-            System.err.println("Erro ao ler o arquivo de usuários: " + e.getMessage());
-        }
-        return false;
-    }
-
     public String buscaUsuario(String nomeUsuario) {
-        Path caminhoPasta = Paths.get("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/");
+        Path caminhoPasta = Paths.get("C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/");
         try (DirectoryStream<Path> stream = Files.newDirectoryStream(caminhoPasta)) {
             for (Path arquivo : stream) {
                 if (Files.isRegularFile(arquivo)) {
@@ -106,7 +87,7 @@ public class Emprestimo implements DAO {
             return;
         }
 
-        String filename = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/" + buscaUsuario(this.usuario) + ".txt";
+        String filename = "C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/" + buscaUsuario(this.usuario) + ".txt";
         try (PrintWriter pw = new PrintWriter(new FileWriter(filename))) {
             pw.println("Nome do Usuário: " + this.usuario);
             pw.println("Titulo do Livro: " + this.tituloLivro);
@@ -117,9 +98,89 @@ public class Emprestimo implements DAO {
         }
     }
 
+    public void listarEmprestimos() {
+        String caminhoDiretorio = "C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos\\";
+        File dir = new File(caminhoDiretorio);
+        File[] arquivos = dir.listFiles();
+        if (arquivos != null) {
+            for (File arquivo : arquivos) {
+                if (arquivo.isFile()) {
+                    System.out.println("Conteúdo do arquivo " + arquivo.getName() + ":");
+                    try (BufferedReader br = new BufferedReader(new FileReader(arquivo))) {
+                        String linha;
+                        while ((linha = br.readLine()) != null) {
+                            System.out.println(linha);
+                        }
+                    } catch (IOException e) {
+                        System.err.println("Erro ao ler o arquivo " + arquivo.getName() + ": " + e.getMessage());
+                    }
+                }
+            }
+        } else {
+            System.out.println("Diretório de empréstimos não encontrado ou vazio.");
+        }
+    }
+
+    public void realizarDevolucao() {
+        System.out.print("Digite o nome do usuário: ");
+        String nomeUsuario = sc.nextLine();
+        System.out.print("Digite o título do livro: ");
+        String tituloLivro = sc.nextLine();
+
+        Path caminhoDiretorio = Paths.get("C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos\\");
+
+        try (DirectoryStream<Path> stream = Files.newDirectoryStream(caminhoDiretorio)) {
+            boolean devolucaoRealizada = false;
+
+            for (Path arquivo : stream) {
+                if (Files.isRegularFile(arquivo)) {
+                    // Verificar se o arquivo contém as informações necessárias
+                    if (verificarConteudoArquivo(arquivo, nomeUsuario, tituloLivro)) {
+                        // Excluir o arquivo se o conteúdo corresponder
+                        if (Files.deleteIfExists(arquivo)) {
+                            System.out.println("Devolução realizada com sucesso para o arquivo: " + arquivo.getFileName());
+                            devolucaoRealizada = true;
+                        } else {
+                            System.out.println("Não foi possível excluir o arquivo: " + arquivo.getFileName());
+                        }
+                       break;
+                    }
+                }
+            }
+
+            if (!devolucaoRealizada) {
+                System.out.println("Nenhum empréstimo encontrado para devolução com o nome e título fornecidos.");
+            }
+        } catch (IOException e) {
+            System.err.println("Erro ao listar arquivos de empréstimos: " + e.getMessage());
+        }
+    }
+
+    private boolean verificarConteudoArquivo(Path arquivo, String nomeUsuario, String tituloLivro) {
+        try (BufferedReader br = Files.newBufferedReader(arquivo)) {
+            String linha;
+            boolean nomeCorreto = false;
+            boolean tituloCorreto = false;
+
+            while ((linha = br.readLine()) != null) {
+                if (linha.contains("Nome do Usuário: " + nomeUsuario)) {
+                    nomeCorreto = true;
+                }
+                if (linha.contains("Titulo do Livro: " + tituloLivro)) {
+                    tituloCorreto = true;
+                }
+            }
+
+            return nomeCorreto && tituloCorreto;
+        } catch (IOException e) {
+            System.err.println("Erro ao ler o arquivo " + arquivo.getFileName() + ": " + e.getMessage());
+            return false;
+        }
+    }
+
     @Override
     public void excluir() {
-        Path caminhoArquivo = Paths.get("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/", idUsuario + "_" + tituloLivro + ".txt");
+        Path caminhoArquivo = Paths.get("C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/", idUsuario + "_" + tituloLivro + ".txt");
         try {
             if (Files.deleteIfExists(caminhoArquivo)) {
                 System.out.println("Empréstimo excluído com sucesso!");
@@ -134,7 +195,7 @@ public class Emprestimo implements DAO {
     @Override
     public void ler() {
 
-        Path caminhoArquivo = Paths.get("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/", idUsuario + ".txt");
+        Path caminhoArquivo = Paths.get("C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/", idUsuario + ".txt");
         try (BufferedReader br = new BufferedReader(Files.newBufferedReader(caminhoArquivo))) {
             String linha;
             while ((linha = br.readLine()) != null) {
