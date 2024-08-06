@@ -34,6 +34,7 @@ public class Main1 {
                     break;
                 case 3:
                     Emprestimo emprestimo = new Emprestimo();
+                    emprestimo.dados();
                     emprestimo.gravar();
                     break;
                 case 4:
@@ -59,7 +60,7 @@ public class Main1 {
         String nomeUsuario = sc.nextLine();
 
         // Define o caminho do arquivo de empréstimo
-        String dirtEmprestimos = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos";
+        String dirtEmprestimos = "Biblioteca_Parte2\\src\\emprestimos";
         String arqEmprestimo = dirtEmprestimos + "\\" + nomeUsuario + "_" + titulo + ".txt";
         File arq = new File(arqEmprestimo);
 
@@ -75,7 +76,7 @@ public class Main1 {
     }
 
     private static void listarEmprestimos() {
-        String caminhoArquivo = "C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2";
+        String caminhoArquivo = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/";
 
         try (BufferedReader ler = new BufferedReader(new FileReader(caminhoArquivo))) {
             String linha;
