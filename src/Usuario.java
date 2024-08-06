@@ -8,7 +8,9 @@ public class Usuario implements DAO {
     Scanner sc = new Scanner(System.in);
     private String nome, sexo, telefone;
     private int idade;
+
     private int id;
+
 
     public Usuario() {
         criarDiretorio();
@@ -19,14 +21,6 @@ public class Usuario implements DAO {
         this.sexo = sexo;
         this.telefone = telefone;
         this.idade = idade;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public void dados() {
@@ -45,7 +39,7 @@ public class Usuario implements DAO {
         this.idade = Integer.parseInt(sc.nextLine());
     }
     private void criarDiretorio() {
-        File dir = new File("C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/");
+        File dir = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/");
         if (!dir.exists()) {
             if (dir.mkdirs()) {
                 System.out.println("Diretório 'usuarios' criado com sucesso.");
@@ -55,16 +49,38 @@ public class Usuario implements DAO {
         }
     }
 
+        public int contid() {
+            int cont = 0;
+            String caminhoPasta = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/";
+            File pasta = new File(caminhoPasta);
+
+            if (pasta.isDirectory()) {
+                File[] arquivos = pasta.listFiles();
+                if (arquivos != null) {
+                    cont = arquivos.length;
+                    for (File arquivo : arquivos) {
+                        if (arquivo.isFile()) {
+                           // lerConteudoArquivo(arquivo);
+                        }
+                    }
+                }
+            } else {
+                System.out.println("O caminho especificado não é uma pasta.");
+            }
+            return cont;
+        }
     @Override
     public void gravar() {
-        String filename = "C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/" + id+ ".txt";
-        try (PrintWriter pw = new PrintWriter(new FileWriter(filename))) {
-            this.id++;
+        this.id = contid();
+        this.id++;
+        String filename = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/" +id+ ".txt";
+        try (PrintWriter pw = new PrintWriter(new FileWriter(filename))) {;
             pw.println("Nome: " +nome);
             pw.println("Sexo: " +sexo);
             pw.println("Telefone: " + telefone);
             pw.println("Idade: " + idade);
-            System.out.println("'Usuario' cadastrado com sucesso.");
+            pw.flush();
+            System.out.println("Usuario cadastrado com sucesso.");
         } catch (IOException e) {
             System.err.println("Erro ao cadastrar o Usuario.");
             e.printStackTrace();
@@ -145,5 +161,11 @@ public class Usuario implements DAO {
         System.out.println("Usuário lendo o livro...");
     }
 
+    public int getId() {
+        return id;
+    }
 
+    public void setId(int id) {
+        this.id = id;
+    }
 }
