@@ -4,31 +4,32 @@ import java.util.Scanner;
 
 public class Emprestimo implements DAO {
     Scanner sc = new Scanner(System.in);
-    private String nomeUsuario;
+    private String idUsuario;
     private String tituloLivro;
+    private String usuario;
+
 
     public Emprestimo() {
         criarDiretorio();
     }
 
-    public Emprestimo(String nomeUsuario, String tituloLivro) {
-        this.nomeUsuario = nomeUsuario;
+    public Emprestimo(String idUsuario, String tituloLivro) {
+        this.idUsuario = idUsuario;
         this.tituloLivro = tituloLivro;
     }
 
-    public Emprestimo inserirdados() {
+    public void dados() {
 
         System.out.print("Digite o nome do usuário: ");
-        String nomeUsuario = sc.nextLine();
-
+        this.usuario = sc.nextLine();
+        if (buscaUsuario(this.usuario) != null)
+            this.idUsuario = buscaUsuario(this.usuario);
         System.out.print("Digite o título do livro: ");
-        String tituloLivro = sc.nextLine();
-
-        return new Emprestimo(nomeUsuario, tituloLivro);
+        this.tituloLivro = sc.nextLine();
     }
 
     private void criarDiretorio() {
-        File dir = new File("C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimo/");
+        File dir = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/");
         if (!dir.exists()) {
             if (dir.mkdirs()) {
                 System.out.println("Diretório 'emprestimos' criado com sucesso.");
@@ -39,7 +40,7 @@ public class Emprestimo implements DAO {
     }
 
     private boolean usuarioCadastrado() {
-        Path caminhoArquivo = Paths.get("C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios",++".txt");
+        Path caminhoArquivo = Paths.get("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/", idUsuario + ".txt");
         if (!Files.exists(caminhoArquivo)) {
             System.err.println("Arquivo de usuários não encontrado: " + caminhoArquivo);
             return false;
@@ -47,7 +48,7 @@ public class Emprestimo implements DAO {
         try (BufferedReader br = new BufferedReader(Files.newBufferedReader(caminhoArquivo))) {
             String linha;
             while ((linha = br.readLine()) != null) {
-                if (linha.contains("Nome: " + nomeUsuario)) {
+                if (linha.contains("Nome: " + idUsuario)) {
                     return true;
                 }
             }
@@ -55,6 +56,41 @@ public class Emprestimo implements DAO {
             System.err.println("Erro ao ler o arquivo de usuários: " + e.getMessage());
         }
         return false;
+    }
+
+    public String buscaUsuario(String nomeUsuario) {
+        Path caminhoPasta = Paths.get("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/");
+        try (DirectoryStream<Path> stream = Files.newDirectoryStream(caminhoPasta)) {
+            for (Path arquivo : stream) {
+                if (Files.isRegularFile(arquivo)) {
+                    String nomeArquivo = arquivo.getFileName().toString();
+                    String usuarioId = lerConteudoArquivo(arquivo, nomeUsuario);
+                    if (usuarioId != null) {
+                        return usuarioId;
+                    }
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Erro ao listar arquivos de usuários: " + e.getMessage());
+        }
+        return null;
+    }
+
+
+    private String lerConteudoArquivo(Path arquivo, String nomeUsuario) {
+        try (BufferedReader br = Files.newBufferedReader(arquivo)) {
+            String linha;
+            while ((linha = br.readLine()) != null) {
+                // Verifique a linha para o nome do usuário, ajuste conforme necessário
+                if (linha.contains("Nome: " + nomeUsuario)) {
+                    // Retorna o nome do arquivo sem a extensão
+                    return arquivo.getFileName().toString().replace(".txt", "");
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Erro ao ler o arquivo " + arquivo.getFileName() + ": " + e.getMessage());
+        }
+        return null;
     }
 
     private boolean livroCadastrado() {
@@ -65,20 +101,15 @@ public class Emprestimo implements DAO {
     @Override
     public void gravar() {
 
-        if (!usuarioCadastrado()) {
-            System.out.println("Usuário não cadastrado. Não é possível realizar o empréstimo.");
-            return;
-        }
-
         if (!livroCadastrado()) {
             System.out.println("Livro não cadastrado. Não é possível realizar o empréstimo.");
             return;
         }
 
-        String filename = "C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimo/" + nomeUsuario +"_"+ tituloLivro + ".txt";
+        String filename = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/" + buscaUsuario(this.usuario) + ".txt";
         try (PrintWriter pw = new PrintWriter(new FileWriter(filename))) {
-            pw.println("Nome dp Usuário: " + nomeUsuario);
-            pw.println("Titulo do Livro: " + tituloLivro);
+            pw.println("Nome do Usuário: " + this.usuario);
+            pw.println("Titulo do Livro: " + this.tituloLivro);
             System.out.println("Empreste gravado com sucesso!.");
         } catch (IOException e) {
             System.err.println("Erro ao gravar emprestimo.");
@@ -88,7 +119,7 @@ public class Emprestimo implements DAO {
 
     @Override
     public void excluir() {
-        Path caminhoArquivo = Paths.get("C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte2", nomeUsuario + "_" + tituloLivro + ".txt");
+        Path caminhoArquivo = Paths.get("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/", idUsuario + "_" + tituloLivro + ".txt");
         try {
             if (Files.deleteIfExists(caminhoArquivo)) {
                 System.out.println("Empréstimo excluído com sucesso!");
@@ -103,7 +134,7 @@ public class Emprestimo implements DAO {
     @Override
     public void ler() {
 
-        Path caminhoArquivo = Paths.get("src/emprestimos", nomeUsuario + "_" + tituloLivro + ".txt");
+        Path caminhoArquivo = Paths.get("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/", idUsuario + ".txt");
         try (BufferedReader br = new BufferedReader(Files.newBufferedReader(caminhoArquivo))) {
             String linha;
             while ((linha = br.readLine()) != null) {
@@ -122,15 +153,15 @@ public class Emprestimo implements DAO {
 
     @Override
     public String toString() {
-        return "Usuário: " + nomeUsuario + ", Livro: " + tituloLivro;
+        return "Usuário: " + idUsuario + ", Livro: " + tituloLivro;
     }
 
     public String getNomeUsuario() {
-        return nomeUsuario;
+        return idUsuario;
     }
 
-    public void setNomeUsuario(String nomeUsuario) {
-        this.nomeUsuario = nomeUsuario;
+    public void setNomeUsuario(String idUsuario) {
+        this.idUsuario = idUsuario;
     }
 
     public String getTituloLivro() {
