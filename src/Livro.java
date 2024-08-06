@@ -2,11 +2,14 @@ import java.io.*;
 import java.util.*;
 
 public class Livro implements DAO {
+    Scanner sc = new Scanner(System.in);
     private String titulo, autor, area, editora, edicao;
     private int ano, numeroFolhas;
     private String statusMensagem;
 
-    // Construtor
+    public Livro(){
+        criarDiretorio();
+    }
     public Livro(String titulo, String autor, int ano, String editora, String edicao, String area, int numeroFolhas) {
         this.titulo = titulo;
         this.autor = autor;
@@ -15,11 +18,10 @@ public class Livro implements DAO {
         this.edicao = edicao;
         this.ano = ano;
         this.numeroFolhas = numeroFolhas;
-        criarDiretorio(); // Garante que o diretório existe
     }
 
     private void criarDiretorio() {
-        File dir = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros");
+        File dir = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/");
         if (!dir.exists()) {
             if (dir.mkdirs()) {
                 System.out.println("Diretório 'livros' criado com sucesso.");
@@ -29,33 +31,31 @@ public class Livro implements DAO {
         }
     }
 
-    public static Livro dados() {
-        Scanner sc = new Scanner(System.in);
+    public void dados() {
 
         System.out.print("Título: ");
-        String titulo = sc.nextLine();
+        this.titulo = sc.nextLine();
 
         System.out.print("Autor: ");
-        String autor = sc.nextLine();
+        this.autor = sc.nextLine();
 
         System.out.print("Ano: ");
-        int ano = sc.nextInt();
+        this.ano = sc.nextInt();
         sc.nextLine();
 
         System.out.print("Editora: ");
-        String editora = sc.nextLine();
+        this.editora = sc.nextLine();
 
         System.out.print("Edição: ");
-        String edicao = sc.nextLine();
+        this.edicao = sc.nextLine();
 
         System.out.print("Área: ");
-        String area = sc.nextLine();
+        this.area = sc.nextLine();
 
         System.out.print("Número de Folhas: ");
-        int numeroFolhas = sc.nextInt();
+        this.numeroFolhas = sc.nextInt();
         sc.nextLine();
 
-        return new Livro(titulo, autor, ano, editora, edicao, area, numeroFolhas);
     }
 
     @Override
