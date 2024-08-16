@@ -1,16 +1,23 @@
 import java.io.*;
-import java.util.*;
+import java.util.Scanner;
 
-public class Livro implements DAO {
-    Scanner sc = new Scanner(System.in);
-    private String titulo, autor, area, editora, edicao;
-    private int ano, numeroFolhas;
-    private String statusMensagem;
+public class Livro implements DAO, Serializable {
+    private static final long serialVersionUID = 1L;
+    private String titulo;
+    private String autor;
+    private String area;
+    private String editora;
+    private String edicao;
+    private int ano;
+    private int numeroFolhas;
 
-    public Livro(){
+    private transient Scanner sc = new Scanner(System.in);
+
+    public Livro() {
         criarDiretorio();
     }
-    public Livro(String titulo, String autor, int ano, String editora, String edicao, String area, int numeroFolhas) {
+
+    public Livro(String titulo, String autor, String area, String editora, String edicao, int ano, int numeroFolhas) {
         this.titulo = titulo;
         this.autor = autor;
         this.area = area;
@@ -32,7 +39,6 @@ public class Livro implements DAO {
     }
 
     public void dados() {
-
         System.out.print("Título: ");
         this.titulo = sc.nextLine();
 
@@ -41,7 +47,7 @@ public class Livro implements DAO {
 
         System.out.print("Ano: ");
         this.ano = sc.nextInt();
-        sc.nextLine();
+        sc.nextLine(); // Consumir a quebra de linha
 
         System.out.print("Editora: ");
         this.editora = sc.nextLine();
@@ -54,21 +60,14 @@ public class Livro implements DAO {
 
         System.out.print("Número de Folhas: ");
         this.numeroFolhas = sc.nextInt();
-        sc.nextLine();
-
+        sc.nextLine(); // Consumir a quebra de linha
     }
 
     @Override
     public void gravar() {
-        String filename = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/" + titulo + ".txt";
-        try (PrintWriter pw = new PrintWriter(new FileWriter(filename))) {
-            pw.println("Título: " + titulo);
-            pw.println("Autor: " + autor);
-            pw.println("Ano: " + ano);
-            pw.println("Editora: " + editora);
-            pw.println("Edição: " + edicao);
-            pw.println("Área: " + area);
-            pw.println("Número de Folhas: " + numeroFolhas);
+        String filename = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/" + titulo + ".ser";
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename))) {
+            oos.writeObject(this);
             System.out.println("Livro cadastrado com sucesso.");
         } catch (IOException e) {
             System.err.println("Erro ao cadastrar o livro.");
@@ -78,27 +77,21 @@ public class Livro implements DAO {
 
     @Override
     public void excluir() {
-        String filename = "livros/" + titulo + ".txt";
-        File file = new File(filename);
+        File file = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/" + titulo + ".ser");
         if (file.delete()) {
-            statusMensagem = "Livro excluído com sucesso.";
-            System.out.println(statusMensagem);
+            System.out.println("Livro excluído com sucesso.");
         } else {
-            statusMensagem = "Não foi possível excluir o livro.";
-            System.out.println(statusMensagem);
+            System.out.println("Não foi possível excluir o livro.");
         }
     }
 
     @Override
     public void ler() {
-        String filename = "livros/" + titulo + ".txt";
-        File file = new File(filename);
-        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-            String linha;
-            while ((linha = br.readLine()) != null) {
-                System.out.println(linha);
-            }
-        } catch (IOException e) {
+        String filename = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/" + titulo + ".ser";
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filename))) {
+            Livro livro = (Livro) ois.readObject();
+            System.out.println(livro);
+        } catch (IOException | ClassNotFoundException e) {
             System.err.println("Erro ao ler o livro.");
             e.printStackTrace();
         }
@@ -109,6 +102,15 @@ public class Livro implements DAO {
         excluir();
         gravar();
     }
+
+    @Override
+    public String toString() {
+        return "Título: " + titulo + ", Autor: " + autor + ", Ano: " + ano +
+                ", Editora: " + editora + ", Edição: " + edicao + ", Área: " + area +
+                ", Número de Folhas: " + numeroFolhas;
+    }
+
+    // Getters e Setters
 
     public String getTitulo() {
         return titulo;
@@ -164,10 +166,5 @@ public class Livro implements DAO {
 
     public void setNumeroFolhas(int numeroFolhas) {
         this.numeroFolhas = numeroFolhas;
-    }
-
-    @Override
-    public String toString() {
-        return titulo + " (" + ano + ")";
     }
 }
