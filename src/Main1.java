@@ -1,4 +1,3 @@
-import java.io.*;
 import java.util.Scanner;
 
 public class Main1 {
@@ -6,8 +5,6 @@ public class Main1 {
     private static final Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
         while (true) {
             System.out.println("Menu:");
             System.out.println("1. Cadastrar livro");
@@ -18,40 +15,44 @@ public class Main1 {
             System.out.println("6. Sair");
             System.out.print("Escolha uma opção: ");
             int opcao = sc.nextInt();
-            sc.nextLine();
+            sc.nextLine(); // Consumir a quebra de linha
+
             switch (opcao) {
                 case 1:
                     Livro livro = new Livro();
                     livro.dados();
                     livro.gravar();
                     break;
-                case 2:
 
+                case 2:
                     Usuario usuario = new Usuario();
                     usuario.dados();
                     usuario.gravar();
-
                     break;
+
                 case 3:
                     Emprestimo emprestimo = new Emprestimo();
                     emprestimo.dados();
                     emprestimo.gravar();
                     break;
+
                 case 4:
                     Emprestimo emprestimoDevolucao = new Emprestimo();
-                   emprestimoDevolucao.realizarDevolucao();
+                    emprestimoDevolucao.realizarDevolucao();
                     break;
+
                 case 5:
                     Emprestimo emprestimoListar = new Emprestimo();
                     emprestimoListar.listarEmprestimos();
-
                     break;
+
                 case 6:
                     System.out.println("Saindo...");
                     sc.close();
                     return;
+
                 default:
-                    System.out.println("Opção inválida!");
+                    System.out.println("Opção inválida! Por favor, escolha uma opção válida.");
             }
         }
     }
