@@ -5,10 +5,9 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Emprestimo implements DAO, Serializable {
+    public transient Scanner sc = new Scanner(System.in);
     private static final long serialVersionUID = 1L;
-    private String idUsuario;
-    private String tituloLivro;
-    private transient Scanner sc = new Scanner(System.in);
+    private String idUsuario, tituloLivro;
 
     public Emprestimo() {
         criarDiretorio();
@@ -23,9 +22,9 @@ public class Emprestimo implements DAO, Serializable {
         File dir = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/");
         if (!dir.exists()) {
             if (dir.mkdirs()) {
-                System.out.println("Diretório 'emprestimos' criado com sucesso.");
+                System.out.println("Diretório 'emprestimos' criado com sucesso");
             } else {
-                System.err.println("Falha ao criar o diretório 'emprestimos'.");
+                System.err.println("Falha ao criar o diretório 'emprestimos'");
             }
         }
     }
@@ -62,8 +61,8 @@ public class Emprestimo implements DAO, Serializable {
     }
 
     private Usuario lerUsuario(Path arquivo) {
-        try (ObjectInputStream ois = new ObjectInputStream(Files.newInputStream(arquivo))) {
-            return (Usuario) ois.readObject();
+        try (ObjectInputStream stream = new ObjectInputStream(Files.newInputStream(arquivo))) {
+            return (Usuario) stream.readObject();
         } catch (IOException | ClassNotFoundException e) {
             System.err.println("Erro ao ler o arquivo " + arquivo.getFileName() + ": " + e.getMessage());
             return null;
@@ -91,7 +90,7 @@ public class Emprestimo implements DAO, Serializable {
                 }
             }
         } catch (IOException e) {
-            System.err.println("Erro ao listar arquivos de empréstimos: " + e.getMessage());
+            System.err.println("\nErro ao listar arquivos de empréstimos: " + e.getMessage());
         }
         return false;
     }
@@ -99,20 +98,20 @@ public class Emprestimo implements DAO, Serializable {
     @Override
     public void gravar() {
         if (!livroCadastrado()) {
-            System.out.println("Livro não cadastrado. Não é possível realizar o empréstimo.");
+            System.out.println("\nLivro não cadastrado. Não é possível realizar o empréstimo.");
             return;
         }
         if (livroEmprestado()) {
-            System.out.println("O livro já está emprestado.");
+            System.out.println("\nO livro já está emprestado.");
             return;
         }
 
         String filename = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/" + idUsuario + "_" + tituloLivro + ".ser";
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename))) {
-            oos.writeObject(this);
-            System.out.println("Empréstimo gravado com sucesso.");
+        try (ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(filename))) {
+            stream.writeObject(this);
+            System.out.println("\nEmpréstimo gravado com sucesso.");
         } catch (IOException e) {
-            System.err.println("Erro ao gravar o empréstimo.");
+            System.err.println("\nErro ao gravar o empréstimo.");
             e.printStackTrace();
         }
     }
@@ -124,17 +123,17 @@ public class Emprestimo implements DAO, Serializable {
         if (arquivos != null) {
             for (File arquivo : arquivos) {
                 if (arquivo.isFile()) {
-                    System.out.println("Conteúdo do arquivo " + arquivo.getName() + ":");
-                    try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(arquivo))) {
-                        Emprestimo emprestimo = (Emprestimo) ois.readObject();
+                    System.out.println("\nConteúdo do arquivo " + arquivo.getName());
+                    try (ObjectInputStream stream = new ObjectInputStream(new FileInputStream(arquivo))) {
+                        Emprestimo emprestimo = (Emprestimo) stream.readObject();
                         System.out.println(emprestimo);
                     } catch (IOException | ClassNotFoundException e) {
-                        System.err.println("Erro ao ler o arquivo " + arquivo.getName() + ": " + e.getMessage());
+                        System.err.println("\nErro ao ler o arquivo " + arquivo.getName() + ": " + e.getMessage());
                     }
                 }
             }
         } else {
-            System.out.println("Diretório de empréstimos não encontrado ou vazio.");
+            System.out.println("\nDiretório de empréstimos não encontrado");
         }
     }
 
@@ -150,28 +149,28 @@ public class Emprestimo implements DAO, Serializable {
 
             for (Path arquivo : stream) {
                 if (Files.isRegularFile(arquivo)) {
-                    try (ObjectInputStream ois = new ObjectInputStream(Files.newInputStream(arquivo))) {
-                        Emprestimo emprestimo = (Emprestimo) ois.readObject();
+                    try (ObjectInputStream stream1 = new ObjectInputStream(Files.newInputStream(arquivo))) {
+                        Emprestimo emprestimo = (Emprestimo) stream1.readObject();
                         if (emprestimo.getIdUsuario().equalsIgnoreCase(buscarUsuario(nomeUsuario)) && emprestimo.getTituloLivro().equalsIgnoreCase(tituloLivro)) {
                             if (Files.deleteIfExists(arquivo)) {
-                                System.out.println("Devolução realizada com sucesso para o arquivo: " + arquivo.getFileName());
+                                System.out.println("\nDevolução realizada com sucesso para o arquivo: " + arquivo.getFileName());
                                 devolucaoRealizada = true;
                             } else {
-                                System.out.println("Não foi possível excluir o arquivo: " + arquivo.getFileName());
+                                System.out.println("\nNão foi possível excluir o arquivo: " + arquivo.getFileName());
                             }
                             break;
                         }
                     } catch (IOException | ClassNotFoundException e) {
-                        System.err.println("Erro ao ler o arquivo " + arquivo.getFileName() + ": " + e.getMessage());
+                        System.err.println("\nErro ao ler o arquivo " + arquivo.getFileName() + ": " + e.getMessage());
                     }
                 }
             }
 
             if (!devolucaoRealizada) {
-                System.out.println("Nenhum empréstimo encontrado para devolução com o nome e título fornecidos.");
+                System.out.println("\nNenhum empréstimo encontrado para devolução com o nome e título");
             }
         } catch (IOException e) {
-            System.err.println("Erro ao listar arquivos de empréstimos: " + e.getMessage());
+            System.err.println("\nErro ao listar arquivos de empréstimos: " + e.getMessage());
         }
     }
 
@@ -180,23 +179,23 @@ public class Emprestimo implements DAO, Serializable {
         Path caminhoArquivo = Paths.get("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/", idUsuario + "_" + tituloLivro + ".ser");
         try {
             if (Files.deleteIfExists(caminhoArquivo)) {
-                System.out.println("Empréstimo excluído com sucesso!");
+                System.out.println("\nEmpréstimo excluído com sucesso!");
             } else {
-                System.out.println("Empréstimo não encontrado.");
+                System.out.println("\nEmpréstimo não encontrado");
             }
         } catch (IOException e) {
-            System.err.println("Erro ao excluir o arquivo: " + e.getMessage());
+            System.err.println("\nErro ao excluir o arquivo: " + e.getMessage());
         }
     }
 
     @Override
     public void ler() {
         Path caminhoArquivo = Paths.get("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\emprestimos/", idUsuario + "_" + tituloLivro + ".ser");
-        try (ObjectInputStream ois = new ObjectInputStream(Files.newInputStream(caminhoArquivo))) {
-            Emprestimo emprestimo = (Emprestimo) ois.readObject();
+        try (ObjectInputStream stream = new ObjectInputStream(Files.newInputStream(caminhoArquivo))) {
+            Emprestimo emprestimo = (Emprestimo) stream.readObject();
             System.out.println(emprestimo);
         } catch (IOException | ClassNotFoundException e) {
-            System.err.println("Erro ao ler o arquivo: " + e.getMessage());
+            System.err.println("\nErro ao ler o arquivo: " + e.getMessage());
         }
     }
 
