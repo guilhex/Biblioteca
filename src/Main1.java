@@ -25,7 +25,7 @@ public class Main1 {
                     break;
 
                 case 2:
-                    Usuario usuario = new Usuario();
+                    Usuario usuario = new Estudante();
                     usuario.dados();
                     usuario.gravar();
                     break;
