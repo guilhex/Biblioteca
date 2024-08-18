@@ -2,16 +2,10 @@ import java.io.*;
 import java.util.Scanner;
 
 public class Livro implements DAO, Serializable {
+    public transient Scanner sc = new Scanner(System.in);
     private static final long serialVersionUID = 1L;
-    private String titulo;
-    private String autor;
-    private String area;
-    private String editora;
-    private String edicao;
-    private int ano;
-    private int numeroFolhas;
-
-    private transient Scanner sc = new Scanner(System.in);
+    private String titulo, autor, area, editora, edicao;
+    private int ano, numeroFolhas;
 
     public Livro() {
         criarDiretorio();
@@ -31,9 +25,9 @@ public class Livro implements DAO, Serializable {
         File dir = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/");
         if (!dir.exists()) {
             if (dir.mkdirs()) {
-                System.out.println("Diretório 'livros' criado com sucesso.");
+                System.out.println("\nDiretório 'livros' criado com sucesso.");
             } else {
-                System.err.println("Falha ao criar o diretório 'livros'.");
+                System.err.println("\nFalha ao criar o diretório 'livros'.");
             }
         }
     }
@@ -47,7 +41,7 @@ public class Livro implements DAO, Serializable {
 
         System.out.print("Ano: ");
         this.ano = sc.nextInt();
-        sc.nextLine(); // Consumir a quebra de linha
+        sc.nextLine();
 
         System.out.print("Editora: ");
         this.editora = sc.nextLine();
@@ -60,17 +54,17 @@ public class Livro implements DAO, Serializable {
 
         System.out.print("Número de Folhas: ");
         this.numeroFolhas = sc.nextInt();
-        sc.nextLine(); // Consumir a quebra de linha
+        sc.nextLine();
     }
 
     @Override
     public void gravar() {
-        String filename = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/" + titulo + ".ser";
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename))) {
-            oos.writeObject(this);
-            System.out.println("Livro cadastrado com sucesso.");
+        String file = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/" + titulo + ".ser";
+        try (ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(file))) {
+            stream.writeObject(this);
+            System.out.println("\nLivro cadastrado com sucesso.");
         } catch (IOException e) {
-            System.err.println("Erro ao cadastrar o livro.");
+            System.err.println("\nErro ao cadastrar o livro.");
             e.printStackTrace();
         }
     }
@@ -79,20 +73,20 @@ public class Livro implements DAO, Serializable {
     public void excluir() {
         File file = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/" + titulo + ".ser");
         if (file.delete()) {
-            System.out.println("Livro excluído com sucesso.");
+            System.out.println("\nLivro excluído com sucesso.");
         } else {
-            System.out.println("Não foi possível excluir o livro.");
+            System.out.println("\nNão foi possível excluir o livro.");
         }
     }
 
     @Override
     public void ler() {
-        String filename = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/" + titulo + ".ser";
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filename))) {
-            Livro livro = (Livro) ois.readObject();
+        String file = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/" + titulo + ".ser";
+        try (ObjectInputStream stream = new ObjectInputStream(new FileInputStream(file))) {
+            Livro livro = (Livro) stream.readObject();
             System.out.println(livro);
         } catch (IOException | ClassNotFoundException e) {
-            System.err.println("Erro ao ler o livro.");
+            System.err.println("\nErro ao ler o livro.");
             e.printStackTrace();
         }
     }
