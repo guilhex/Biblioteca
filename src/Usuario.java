@@ -1,15 +1,13 @@
 import java.io.*;
 import java.util.Scanner;
 
-public class Usuario implements DAO, Serializable {
+public abstract class Usuario implements DAO, Serializable {
     private static final long serialVersionUID = 1L;
     private String idUsuario;
     private String nome;
     private String sexo;
     private String telefone;
     private int idade;
-
-    private transient Scanner sc = new Scanner(System.in);
 
     public Usuario() {
         criarDiretorio();
@@ -27,14 +25,15 @@ public class Usuario implements DAO, Serializable {
         File dir = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/");
         if (!dir.exists()) {
             if (dir.mkdirs()) {
-                System.out.println("Diretório 'usuarios' criado com sucesso.");
+                System.out.println("\nDiretório 'usuarios' criado com sucesso.");
             } else {
-                System.err.println("Falha ao criar o diretório 'usuarios'.");
+                System.err.println("\nFalha ao criar o diretório 'usuarios'.");
             }
         }
     }
 
     public void dados() {
+        Scanner sc = new Scanner(System.in);
         System.out.print("Nome: ");
         this.nome = sc.nextLine();
 
@@ -46,14 +45,13 @@ public class Usuario implements DAO, Serializable {
 
         System.out.print("Idade: ");
         this.idade = sc.nextInt();
-        sc.nextLine(); // Consumir a quebra de linha
+        sc.nextLine();
 
-        // Gerar ID automaticamente baseado no nome do usuário
         this.idUsuario = gerarIdUsuario(nome);
     }
 
     private String gerarIdUsuario(String nome) {
-        return nome.replaceAll("\\s+", "_").toLowerCase(); // Substitui espaços por "_" e transforma em minúsculas
+        return nome.replaceAll("\\s+", "_").toLowerCase();
     }
 
     @Override
@@ -61,9 +59,9 @@ public class Usuario implements DAO, Serializable {
         String filename = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/" + idUsuario + ".ser";
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename))) {
             oos.writeObject(this);
-            System.out.println("Usuário cadastrado com sucesso.");
+            System.out.println("\nUsuário cadastrado com sucesso.");
         } catch (IOException e) {
-            System.err.println("Erro ao cadastrar o usuário.");
+            System.err.println("\nErro ao cadastrar o usuário.");
             e.printStackTrace();
         }
     }
@@ -72,9 +70,9 @@ public class Usuario implements DAO, Serializable {
     public void excluir() {
         File file = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/" + idUsuario + ".ser");
         if (file.delete()) {
-            System.out.println("Usuário excluído com sucesso.");
+            System.out.println("\nUsuário excluído com sucesso.");
         } else {
-            System.out.println("Não foi possível excluir o usuário.");
+            System.out.println("\nNão foi possível excluir o usuário.");
         }
     }
 
@@ -85,7 +83,7 @@ public class Usuario implements DAO, Serializable {
             Usuario usuario = (Usuario) ois.readObject();
             System.out.println(usuario);
         } catch (IOException | ClassNotFoundException e) {
-            System.err.println("Erro ao ler o usuário.");
+            System.err.println("\nErro ao ler o usuário");
             e.printStackTrace();
         }
     }
@@ -102,7 +100,7 @@ public class Usuario implements DAO, Serializable {
                 ", Telefone: " + telefone + ", Idade: " + idade;
     }
 
-    // Getters e Setters
+    // Get e Set
 
     public String getIdUsuario() {
         return idUsuario;
