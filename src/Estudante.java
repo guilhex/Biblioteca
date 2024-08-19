@@ -1,5 +1,4 @@
 import java.io.Serializable;
-import java.util.Scanner;
 
 public class Estudante extends Usuario implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -9,17 +8,9 @@ public class Estudante extends Usuario implements Serializable {
         super();
     }
 
-    public Estudante(String idUsuario, String nome, String sexo, String telefone, int idade, String curso) {
-        super(idUsuario, nome, sexo, telefone, idade);
+    public Estudante(String nome, String sexo, String telefone, int idade, String curso) {
+        super(nome, sexo, telefone, idade);
         this.serie = curso;
-    }
-
-    @Override
-    public void dados() {
-        Scanner sc = new Scanner(System.in);
-        super.dados();
-        System.out.print("Curso: ");
-        this.serie = sc.nextLine();
     }
 
     @Override
@@ -27,7 +18,20 @@ public class Estudante extends Usuario implements Serializable {
         return super.toString() + ", Curso: " + serie;
     }
 
-    // Getter e Setter para curso
+    public void acessarObraDigital(String titulo) {
+        System.out.println("Acessando obra digital: " + titulo);
+    }
+
+    public void consultarEmprestimos(String nome) {
+        // Exemplo de consulta
+        System.out.println("Consultando empréstimos para: " + nome);
+    }
+
+    public void consultarReservas(String nome) {
+        // Exemplo de consulta
+        System.out.println("Consultando reservas para: " + nome);
+    }
+
     public String getSerie() {
         return serie;
     }
