@@ -1,9 +1,8 @@
 import java.io.*;
 import java.util.Scanner;
 
-public abstract class Usuario implements DAO, Serializable {
+public class Usuario implements DAO, Serializable {
     private static final long serialVersionUID = 1L;
-    private String idUsuario;
     private String nome;
     private String sexo;
     private String telefone;
@@ -13,23 +12,11 @@ public abstract class Usuario implements DAO, Serializable {
         criarDiretorio();
     }
 
-    public Usuario(String idUsuario, String nome, String sexo, String telefone, int idade) {
-        this.idUsuario = idUsuario;
+    public Usuario(String nome, String sexo, String telefone, int idade) {
         this.nome = nome;
         this.sexo = sexo;
         this.telefone = telefone;
         this.idade = idade;
-    }
-
-    private void criarDiretorio() {
-        File dir = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/");
-        if (!dir.exists()) {
-            if (dir.mkdirs()) {
-                System.out.println("\nDiretório 'usuarios' criado com sucesso.");
-            } else {
-                System.err.println("\nFalha ao criar o diretório 'usuarios'.");
-            }
-        }
     }
 
     public void dados() {
@@ -46,46 +33,72 @@ public abstract class Usuario implements DAO, Serializable {
         System.out.print("Idade: ");
         this.idade = sc.nextInt();
         sc.nextLine();
-
-        this.idUsuario = gerarIdUsuario(nome);
     }
 
-    private String gerarIdUsuario(String nome) {
-        return nome.replaceAll("\\s+", "_").toLowerCase();
+    private void criarDiretorio() {
+        File dir = new File("C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\Usuarios/");
+        if (!dir.exists()) {
+            if (dir.mkdirs()) {
+                System.out.println("\nDiretório 'usuarios' criado com sucesso.");
+            } else {
+                System.err.println("\nFalha ao criar o diretório 'usuarios'.");
+            }
+        }
     }
 
     @Override
     public void gravar() {
-        String filename = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/" + idUsuario + ".ser";
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename))) {
-            oos.writeObject(this);
-            System.out.println("\nUsuário cadastrado com sucesso.");
+        String file = "C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\Usuarios/" + nome + ".ser";
+        try (ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(file))) {
+            stream.writeObject(this);
+            System.out.println("\nUsuario cadastrado com sucesso.");
         } catch (IOException e) {
-            System.err.println("\nErro ao cadastrar o usuário.");
+            System.err.println("\nErro ao cadastrar o livro.");
             e.printStackTrace();
         }
     }
 
     @Override
     public void excluir() {
-        File file = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/" + idUsuario + ".ser");
+        File file = new File("C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\Usuarios/" + nome + ".ser");
         if (file.delete()) {
-            System.out.println("\nUsuário excluído com sucesso.");
+            System.out.println("\nUsuario excluído com sucesso.");
         } else {
-            System.out.println("\nNão foi possível excluir o usuário.");
+            System.out.println("\nNão foi possível excluir o livro.");
         }
     }
 
     @Override
     public void ler() {
-        String filename = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\usuarios/" + idUsuario + ".ser";
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filename))) {
-            Usuario usuario = (Usuario) ois.readObject();
-            System.out.println(usuario);
+        String file = "C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\Usuarios/" + nome + ".ser";
+        try (ObjectInputStream stream = new ObjectInputStream(new FileInputStream(file))) {
+            Livro livro = (Livro) stream.readObject();
+            System.out.println(livro);
         } catch (IOException | ClassNotFoundException e) {
-            System.err.println("\nErro ao ler o usuário");
+            System.err.println("\nErro ao ler o Usuario.");
             e.printStackTrace();
         }
+    }
+
+    public void realizarEmprestimoDigital() {
+        Emprestimo emprestimo = new Emprestimo();
+        emprestimo.dados();
+        emprestimo.gravar();
+    }
+
+    public void realizarReserva() {
+        Reserva reserva = new Reserva();
+        reserva.dados();
+        reserva.gravar();
+    }
+
+    public void realizarDevolucaoDigital() {
+        Emprestimo emprestimo = new Emprestimo();
+        emprestimo.realizarDevolucao();
+    }
+    public void consultarEmprestimos(){
+        Emprestimo emprestimo = new Emprestimo();
+        emprestimo.listarEmprestimos();
     }
 
     @Override
@@ -94,21 +107,13 @@ public abstract class Usuario implements DAO, Serializable {
         gravar();
     }
 
+
     @Override
     public String toString() {
-        return "ID: " + idUsuario + ", Nome: " + nome + ", Sexo: " + sexo +
-                ", Telefone: " + telefone + ", Idade: " + idade;
+        return "Nome: " + nome + ", Sexo: " + sexo + ", Telefone: " + telefone + ", Idade: " + idade;
     }
 
-    // Get e Set
-
-    public String getIdUsuario() {
-        return idUsuario;
-    }
-
-    public void setIdUsuario(String idUsuario) {
-        this.idUsuario = idUsuario;
-    }
+    // Getters e Setters
 
     public String getNome() {
         return nome;
@@ -141,4 +146,5 @@ public abstract class Usuario implements DAO, Serializable {
     public void setIdade(int idade) {
         this.idade = idade;
     }
+
 }
