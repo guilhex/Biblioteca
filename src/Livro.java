@@ -2,37 +2,26 @@ import java.io.*;
 import java.util.Scanner;
 
 public class Livro implements DAO, Serializable {
-    public transient Scanner sc = new Scanner(System.in);
+
     private static final long serialVersionUID = 1L;
-    private String titulo, autor, area, editora, edicao;
+    private String titulo;
+    private String autor;
+    private String editora;
+    private String edicao;
+    private String area;
     private int ano, numeroFolhas;
 
     public Livro() {
         criarDiretorio();
     }
 
-    public Livro(String titulo, String autor, String area, String editora, String edicao, int ano, int numeroFolhas) {
+    public Livro(String titulo) {
         this.titulo = titulo;
-        this.autor = autor;
-        this.area = area;
-        this.editora = editora;
-        this.edicao = edicao;
-        this.ano = ano;
-        this.numeroFolhas = numeroFolhas;
-    }
-
-    private void criarDiretorio() {
-        File dir = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/");
-        if (!dir.exists()) {
-            if (dir.mkdirs()) {
-                System.out.println("\nDiretório 'livros' criado com sucesso.");
-            } else {
-                System.err.println("\nFalha ao criar o diretório 'livros'.");
-            }
-        }
     }
 
     public void dados() {
+        Scanner sc = new Scanner(System.in);
+
         System.out.print("Título: ");
         this.titulo = sc.nextLine();
 
@@ -57,9 +46,20 @@ public class Livro implements DAO, Serializable {
         sc.nextLine();
     }
 
+    private void criarDiretorio() {
+        File dir = new File("C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\livros/");
+        if (!dir.exists()) {
+            if (dir.mkdirs()) {
+                System.out.println("\nDiretório 'livros' criado com sucesso.");
+            } else {
+                System.err.println("\nFalha ao criar o diretório 'livros'.");
+            }
+        }
+    }
+
     @Override
     public void gravar() {
-        String file = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/" + titulo + ".ser";
+        String file = "C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\livros/" + titulo + ".ser";
         try (ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(file))) {
             stream.writeObject(this);
             System.out.println("\nLivro cadastrado com sucesso.");
@@ -71,7 +71,7 @@ public class Livro implements DAO, Serializable {
 
     @Override
     public void excluir() {
-        File file = new File("C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/" + titulo + ".ser");
+        File file = new File("C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\livros/" + titulo + ".ser");
         if (file.delete()) {
             System.out.println("\nLivro excluído com sucesso.");
         } else {
@@ -81,7 +81,7 @@ public class Livro implements DAO, Serializable {
 
     @Override
     public void ler() {
-        String file = "C:\\Users\\guilh\\IdeaProjects\\Biblioteca_Parte2\\src\\livros/" + titulo + ".ser";
+        String file = "C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\livros/" + titulo + ".ser";
         try (ObjectInputStream stream = new ObjectInputStream(new FileInputStream(file))) {
             Livro livro = (Livro) stream.readObject();
             System.out.println(livro);
@@ -99,13 +99,10 @@ public class Livro implements DAO, Serializable {
 
     @Override
     public String toString() {
-        return "Título: " + titulo + ", Autor: " + autor + ", Ano: " + ano +
-                ", Editora: " + editora + ", Edição: " + edicao + ", Área: " + area +
-                ", Número de Folhas: " + numeroFolhas;
+        return "Título do Livro: " + titulo;
     }
 
     // Getters e Setters
-
     public String getTitulo() {
         return titulo;
     }
@@ -122,14 +119,6 @@ public class Livro implements DAO, Serializable {
         this.autor = autor;
     }
 
-    public String getArea() {
-        return area;
-    }
-
-    public void setArea(String area) {
-        this.area = area;
-    }
-
     public String getEditora() {
         return editora;
     }
@@ -144,6 +133,14 @@ public class Livro implements DAO, Serializable {
 
     public void setEdicao(String edicao) {
         this.edicao = edicao;
+    }
+
+    public String getArea() {
+        return area;
+    }
+
+    public void setArea(String area) {
+        this.area = area;
     }
 
     public int getAno() {
