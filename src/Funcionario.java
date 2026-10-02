@@ -6,7 +6,6 @@ public class Funcionario extends Usuario implements Serializable {
     private String cargo;
 
     public Funcionario() {
-        cadastarUsuario();
     }
 
     public Funcionario(String nome, String sexo, String telefone, int idade, String cargo) {

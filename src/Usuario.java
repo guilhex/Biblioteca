@@ -36,7 +36,7 @@ public class Usuario implements DAO, Serializable {
     }
 
     private void criarDiretorio() {
-        File dir = new File("C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\Usuarios/");
+        File dir = new File("data/usuarios");
         if (!dir.exists()) {
             if (dir.mkdirs()) {
                 System.out.println("\nDiretório 'usuarios' criado com sucesso.");
@@ -48,7 +48,7 @@ public class Usuario implements DAO, Serializable {
 
     @Override
     public void gravar() {
-        String file = "C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\Usuarios/" + nome + ".ser";
+        String file = "data/usuarios/" + nome + ".ser";
         try (ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(file))) {
             stream.writeObject(this);
             System.out.println("\nUsuario cadastrado com sucesso.");
@@ -60,7 +60,7 @@ public class Usuario implements DAO, Serializable {
 
     @Override
     public void excluir() {
-        File file = new File("C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\Usuarios/" + nome + ".ser");
+        File file = new File("data/usuarios/" + nome + ".ser");
         if (file.delete()) {
             System.out.println("\nUsuario excluído com sucesso.");
         } else {
@@ -70,10 +70,10 @@ public class Usuario implements DAO, Serializable {
 
     @Override
     public void ler() {
-        String file = "C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\Usuarios/" + nome + ".ser";
+        String file = "data/usuarios/" + nome + ".ser";
         try (ObjectInputStream stream = new ObjectInputStream(new FileInputStream(file))) {
-            Livro livro = (Livro) stream.readObject();
-            System.out.println(livro);
+            Usuario usuario = (Usuario) stream.readObject();
+            System.out.println(usuario);
         } catch (IOException | ClassNotFoundException e) {
             System.err.println("\nErro ao ler o Usuario.");
             e.printStackTrace();

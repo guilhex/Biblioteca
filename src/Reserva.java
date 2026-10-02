@@ -7,7 +7,9 @@ public class Reserva implements DAO, Serializable {
     private String usuarioNome;
     private String dataReserva;
 
-    public Reserva() {}
+    public Reserva() {
+        new File("data/reservas").mkdirs();
+    }
 
     public Reserva(String livroTitulo, String usuarioNome, String dataReserva) {
         this.livroTitulo = livroTitulo;
@@ -29,7 +31,7 @@ public class Reserva implements DAO, Serializable {
 
     @Override
     public void gravar() {
-        String file = "C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte3\\src\\reservas/" + livroTitulo + "_" + usuarioNome + ".ser";
+        String file = "data/reservas/" + livroTitulo + "_" + usuarioNome + ".ser";
         try (ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(file))) {
             stream.writeObject(this);
             System.out.println("\nReserva cadastrada com sucesso.");
@@ -41,7 +43,7 @@ public class Reserva implements DAO, Serializable {
 
     @Override
     public void excluir() {
-        File file = new File("C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte3\\src\\reservas/" + livroTitulo + "_" + usuarioNome + ".ser");
+        File file = new File("data/reservas/" + livroTitulo + "_" + usuarioNome + ".ser");
         if (file.delete()) {
             System.out.println("\nReserva excluída com sucesso.");
         } else {
@@ -51,7 +53,7 @@ public class Reserva implements DAO, Serializable {
 
     @Override
     public void ler() {
-        String file = "C:\\Users\\2023101202010002\\IdeaProjects\\Biblioteca_Parte3\\src\\reservas/" + livroTitulo + "_" + usuarioNome + ".ser";
+        String file = "data/reservas/" + livroTitulo + "_" + usuarioNome + ".ser";
         try (ObjectInputStream stream = new ObjectInputStream(new FileInputStream(file))) {
             Reserva reserva = (Reserva) stream.readObject();
             System.out.println(reserva);
@@ -98,4 +100,3 @@ public class Reserva implements DAO, Serializable {
         this.dataReserva = dataReserva;
     }
 }
-

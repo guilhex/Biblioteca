@@ -1,8 +1,9 @@
 public interface DAO {
-    public void gravar();
+    void gravar();
 
-    public void excluir();
-    public void ler();
-    public void atualizar();
+    void excluir();
 
+    void ler();
+
+    void atualizar();
 }

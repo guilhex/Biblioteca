@@ -34,7 +34,7 @@ public class Emprestimo implements DAO, Serializable {
     }
 
     private void criarDiretorio() {
-        File dir = new File("C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\emprestimos/");
+        File dir = new File("data/emprestimos");
         if (!dir.exists()) {
             if (dir.mkdirs()) {
                 System.out.println("\nDiretório 'livros' criado com sucesso.");
@@ -45,7 +45,7 @@ public class Emprestimo implements DAO, Serializable {
     }
     @Override
     public void gravar() {
-        String file = "C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\emprestimos/" + livroTitulo + "_" + usuarioNome + ".ser";
+        String file = "data/emprestimos/" + livroTitulo + "_" + usuarioNome + ".ser";
         try (ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(file))) {
             stream.writeObject(this);
             System.out.println("\nEmpréstimo cadastrado com sucesso.");
@@ -57,7 +57,7 @@ public class Emprestimo implements DAO, Serializable {
 
     @Override
     public void excluir() {
-        File file = new File("C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\emprestimos/" + livroTitulo + "_" + usuarioNome + ".ser");
+        File file = new File("data/emprestimos/" + livroTitulo + "_" + usuarioNome + ".ser");
         if (file.delete()) {
             System.out.println("\nEmpréstimo excluído com sucesso.");
         } else {
@@ -67,7 +67,7 @@ public class Emprestimo implements DAO, Serializable {
 
     @Override
     public void ler() {
-        String file = "C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\emprestimos/" + livroTitulo + "_" + usuarioNome + ".ser";
+        String file = "data/emprestimos/" + livroTitulo + "_" + usuarioNome + ".ser";
         try (ObjectInputStream stream = new ObjectInputStream(new FileInputStream(file))) {
             Emprestimo emprestimo = (Emprestimo) stream.readObject();
             System.out.println(emprestimo);
@@ -90,7 +90,7 @@ public class Emprestimo implements DAO, Serializable {
         System.out.print("Digite o título do livro: ");
         String tituloLivro = sc.nextLine();
 
-        Path caminhoDiretorio = Paths.get("C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\emprestimos/");
+        Path caminhoDiretorio = Paths.get("data/emprestimos");
         try (DirectoryStream<Path> stream = Files.newDirectoryStream(caminhoDiretorio)) {
             boolean devolucaoRealizada = false;
 
@@ -121,7 +121,7 @@ public class Emprestimo implements DAO, Serializable {
         }
     }
     public void listarEmprestimos() {
-        String caminhoDiretorio = "C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\emprestimos/";
+        String caminhoDiretorio = "data/emprestimos";
         File dir = new File(caminhoDiretorio);
         File[] arquivos = dir.listFiles();
         if (arquivos != null) {
