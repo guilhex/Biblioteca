@@ -47,7 +47,7 @@ public class Livro implements DAO, Serializable {
     }
 
     private void criarDiretorio() {
-        File dir = new File("C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\livros/");
+        File dir = new File("data/livros");
         if (!dir.exists()) {
             if (dir.mkdirs()) {
                 System.out.println("\nDiretório 'livros' criado com sucesso.");
@@ -59,7 +59,7 @@ public class Livro implements DAO, Serializable {
 
     @Override
     public void gravar() {
-        String file = "C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\livros/" + titulo + ".ser";
+        String file = "data/livros/" + titulo + ".ser";
         try (ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(file))) {
             stream.writeObject(this);
             System.out.println("\nLivro cadastrado com sucesso.");
@@ -71,7 +71,7 @@ public class Livro implements DAO, Serializable {
 
     @Override
     public void excluir() {
-        File file = new File("C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\livros/" + titulo + ".ser");
+        File file = new File("data/livros/" + titulo + ".ser");
         if (file.delete()) {
             System.out.println("\nLivro excluído com sucesso.");
         } else {
@@ -81,7 +81,7 @@ public class Livro implements DAO, Serializable {
 
     @Override
     public void ler() {
-        String file = "C:\\Users\\2023101202010002\\Downloads\\Biblioteca_Parte3\\Biblioteca_Parte3\\src\\livros/" + titulo + ".ser";
+        String file = "data/livros/" + titulo + ".ser";
         try (ObjectInputStream stream = new ObjectInputStream(new FileInputStream(file))) {
             Livro livro = (Livro) stream.readObject();
             System.out.println(livro);
